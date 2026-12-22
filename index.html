@@ -19,6 +19,7 @@
   <link rel="preload" as="image" imagesrcset="assets/hero-768.webp 768w, assets/hero-1400.webp 1400w" imagesizes="100vw" type="image/webp" fetchpriority="high">
   <link rel="stylesheet" href="css/style.css?v=__BUILD__">
   <link rel="stylesheet" href="css/theme.css?v=__BUILD__">
+  <link rel="stylesheet" href="css/festive.css?v=__BUILD__">
   <script>(function(){try{if(localStorage.getItem("cc-theme")==="tech-light")document.documentElement.setAttribute("data-theme","tech-light");}catch(e){}})();</script>
   <script>(function(){try{if(localStorage.getItem("cc-eligibility-v1"))document.documentElement.setAttribute("data-gate","ok");}catch(e){}})();</script>
   <script type="application/ld+json">
@@ -108,6 +109,17 @@
   </script>
 </head>
 <body>
+
+<!-- ============ FESTIVE BAR (until 3 Jan 2027, see js/festive.js) ============ -->
+<div class="festive-bar" id="festiveBar" role="region" aria-label="Season's greetings" hidden>
+  <button type="button" class="festive-bar__open" id="festiveOpen" aria-haspopup="dialog">
+    <svg class="festive-bar__flake" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M3.34 7l17.32 10M20.66 7L3.34 17M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M3.4 10.4L6.8 9.5l-.9-3.4M20.6 13.6l-3.4.9.9 3.4M20.6 10.4l-3.4-.9.9-3.4M3.4 13.6l3.4.9-.9 3.4"/></svg>
+    <span class="festive-bar__full">Merry Christmas &amp; Happy New Year from Campsor Capital</span>
+    <span class="festive-bar__short">Merry Christmas &amp; Happy New Year</span>
+    <span class="festive-bar__cta">Open <span class="festive-bar__arrow" aria-hidden="true">&rarr;</span></span>
+  </button>
+  <button type="button" class="festive-bar__close" id="festiveDismiss" aria-label="Hide season's greetings">&#10005;</button>
+</div>
 
 <!-- ============ NAV ============ -->
 <header class="nav" id="top">
@@ -510,7 +522,22 @@
   </div>
 </div>
 
+<!-- ============ FESTIVE POPUP ============ -->
+<dialog class="festive-modal" id="festiveModal" aria-labelledby="festiveTitle">
+  <div class="festive-snow" aria-hidden="true"></div>
+  <div class="festive-modal__panel" tabindex="-1" autofocus>
+    <svg class="festive-modal__flake" viewBox="0 0 24 24" width="44" height="44" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2v20M3.34 7l17.32 10M20.66 7L3.34 17M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M3.4 10.4L6.8 9.5l-.9-3.4M20.6 13.6l-3.4.9.9 3.4M20.6 10.4l-3.4-.9.9-3.4M3.4 13.6l3.4.9-.9 3.4"/></svg>
+    <p class="eyebrow">Season's greetings</p>
+    <h2 id="festiveTitle">Merry Christmas &amp; Happy New Year</h2>
+    <p>As the year draws to a close, we thank our investors, partners and friends for their trust and support.</p>
+    <p>We wish you and your families a joyful Christmas and a healthy, prosperous 2027.</p>
+    <p class="festive-modal__sign">The Campsor Capital team</p>
+    <button type="button" class="festive-modal__close" id="festiveClose" aria-label="Close">&#10005;</button>
+  </div>
+</dialog>
+
 <script src="js/main.js?v=__BUILD__" defer></script>
+<script src="js/festive.js?v=__BUILD__" defer></script>
   <!-- Cloudflare Web Analytics (cookieless) -->
   <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "38a57844736c466fa2406eab12ae14c5"}'></script>
 </body>
